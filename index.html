@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kamlar — Warm Editorial Storefront &amp; 6-Agent AI Workforce</title>
+  <style>
+    :root {
+      --bg-primary: #18110C;
+      --bg-secondary: #241912;
+      --bg-card: #2C1F16;
+      --bg-elevated: #36261B;
+      --text-primary: #F7EFE6;
+      --text-secondary: #D8C4B0;
+      --text-muted: #A68E77;
+      --accent-primary: #C85A32;
+      --accent-secondary: #D99B26;
+      --border-subtle: rgba(217, 155, 38, 0.22);
+      --shadow-warm: 0 18px 40px rgba(10, 6, 3, 0.45);
+    }
+
+    [data-theme="light"] {
+      --bg-primary: #FAF5EE;
+      --bg-secondary: #F2E8DC;
+      --bg-card: #FFFFFF;
+      --bg-elevated: #F7EFE4;
+      --text-primary: #23170F;
+      --text-secondary: #523B2B;
+      --text-muted: #7C614E;
+      --accent-primary: #B84A24;
+      --accent-secondary: #B57912;
+      --border-subtle: rgba(184, 74, 36, 0.2);
+      --shadow-warm: 0 14px 32px rgba(45, 26, 12, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.6;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    header.topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(12px);
+      background: color-mix(in srgb, var(--bg-primary) 86%, transparent);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 14px 0;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-title {
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .brand-sub {
+      font-size: 0.72rem;
+      color: var(--accent-secondary);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+
+    nav.nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    nav.nav-links a:hover {
+      color: var(--accent-secondary);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card);
+      color: var(--text-primary);
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.86rem;
+      cursor: pointer;
+      transition: transform 0.15s ease, background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      border-color: var(--accent-secondary);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+      color: #FFF9F2;
+      border: none;
+    }
+
+    .hero {
+      padding: 56px 0 42px;
+      border-bottom: 1px solid var(--border-subtle);
+      background: radial-gradient(circle at top right, rgba(217, 155, 38, 0.14), transparent 55%),
+                  radial-gradient(circle at left bottom, rgba(200, 90, 50, 0.14), transparent 50%);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.95fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-secondary);
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      padding: 6px 12px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.1rem, 4.3vw, 3.35rem);
+      line-height: 1.12;
+      font-weight: 800;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 span {
+      color: var(--accent-secondary);
+    }
+
+    .hero p {
+      color: var(--text-secondary);
+      font-size: 1.03rem;
+      max-width: 58ch;
+      margin-bottom: 24px;
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+    }
+
+    .metrics-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .metric-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 14px;
+      box-shadow: var(--shadow-warm);
+    }
+
+    .metric-val {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--accent-secondary);
+    }
+
+    .metric-lbl {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .hero-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 20px;
+      padding: 22px;
+      box-shadow: var(--shadow-warm);
+    }
+
+    .hero-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .live-pill {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #6EE7B7;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .mini-roster {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .mini-agent {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 10px 12px;
+      cursor: pointer;
+    }
+
+    .mini-agent strong {
+      display: block;
+      font-size: 0.9rem;
+    }
+
+    .mini-agent span {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    section.band {
+      padding: 54px 0;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+
+    .section-head h2 {
+      font-size: 1.75rem;
+      font-weight: 800;
+    }
+
+    .section-head p {
+      color: var(--text-secondary);
+      max-width: 56ch;
+      font-size: 0.94rem;
+    }
+
+    .filters {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+    }
+
+    .filter-btn.active {
+      background: var(--accent-primary);
+      color: #FFF9F2;
+      border-color: var(--accent-primary);
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: var(--shadow-warm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .art-banner {
+      height: 112px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(200, 90, 50, 0.24), rgba(217, 155, 38, 0.22));
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px;
+    }
+
+    .tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-secondary);
+    }
+
+    .price-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: auto;
+      padding-top: 8px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .price-val {
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: var(--accent-secondary);
+    }
+
+    .agent-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .agent-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      color: var(--accent-secondary);
+    }
+
+    .agent-console {
+      margin-top: 24px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: var(--shadow-warm);
+    }
+
+    .console-bar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+
+    .console-bar input,
+    .console-bar select,
+    .modal-box input,
+    .modal-box select {
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.9rem;
+    }
+
+    .console-bar input {
+      flex: 1;
+      min-width: 220px;
+    }
+
+    .console-output {
+      margin-top: 14px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      min-height: 64px;
+    }
+
+    footer {
+      padding: 36px 0 48px;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 6, 3, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 60;
+      padding: 18px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 520px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 22px;
+      box-shadow: var(--shadow-warm);
+      max-height: 88vh;
+      overflow-y: auto;
+    }
+
+    .bag-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border-subtle);
+      font-size: 0.9rem;
+    }
+
+    .zuri-fab {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 50;
+      border-radius: 999px;
+      padding: 12px 18px;
+      box-shadow: var(--shadow-warm);
+    }
+
+    @media (max-width: 1024px) {
+      .grid-4 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .grid-3 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .grid-4,
+      .grid-3,
+      .metrics-row {
+        grid-template-columns: 1fr;
+      }
+      nav.nav-links {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <svg width="38" height="38" viewBox="0 0 40 40" fill="none" aria-label="Kamlar Monogram">
+          <rect x="2" y="2" width="36" height="36" rx="10" fill="#2C1F16" stroke="#D99B26" stroke-width="2" />
+          <path d="M12 11V29M22 11L13.5 20L22 29M27 11V29H32" stroke="#D99B26" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+          <circle cx="29.5" cy="14.5" r="2.2" fill="#C85A32" />
+        </svg>
+        <div>
+          <div class="brand-title">Kamlar</div>
+          <div class="brand-sub">Warm Goods · 6 AI Staff</div>
+        </div>
+      </div>
+
+      <nav class="nav-links">
+        <a href="#storefront">Storefront</a>
+        <a href="#ai-team">6 AI Employees</a>
+        <a href="#orders-panel">Ledger</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="btn" id="currencyBtn" onclick="toggleCurrency()">KES / USD</button>
+        <button class="btn" id="themeBtn" onclick="toggleTheme()">Light Mode</button>
+        <button class="btn btn-primary" onclick="openBagModal()">Bag (<span id="bagCount">0</span>)</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="eyebrow">Kamlar Commerce · Operated 24/7 by 6 AI Employees</div>
+        <h1>Warm Craft &amp; <span>Autonomous</span> Storefront Operations.</h1>
+        <p>
+          Shop small-batch East African roasts, kiln-fired ceramics, full-grain leather goods, and precision brew gear —
+          run around the clock by Zuri, Kofi, Amara, Tariq, Nia, and Baraka with M-Pesa STK Push and card checkout.
+        </p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#storefront">Explore Storefront</a>
+          <a class="btn" href="#ai-team">Command 6 AI Staff</a>
+        </div>
+        <div class="metrics-row">
+          <div class="metric-box">
+            <div class="metric-val">6 AI</div>
+            <div class="metric-lbl">Full-Time Digital Staff</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-val">STK Push</div>
+            <div class="metric-lbl">M-Pesa &amp; Card Ready</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-val">24/7/365</div>
+            <div class="metric-lbl">Stock, Pricing &amp; Dispatch</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <div class="hero-card-top">
+          <strong>Kamlar AI Shift Roster</strong>
+          <span class="live-pill">6/6 Active</span>
+        </div>
+        <p style="font-size: 0.86rem; color: var(--text-secondary);">
+          Click any AI team member to open their live command prompt and inspect real-time operational notes.
+        </p>
+        <div class="mini-roster" id="heroRoster"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="storefront">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="tag">Curated Catalog</span>
+          <h2>Kamlar Warm Essentials</h2>
+        </div>
+        <p>
+          Filter by collection, switch between KES and USD pricing, and apply promo codes <strong>KAMLAR10</strong> (10% off) or <strong>VIP15</strong> (15% off) in your bag.
+        </p>
+      </div>
+
+      <div class="filters" id="categoryFilters">
+        <button class="btn filter-btn active" onclick="setCategory('All', this)">All</button>
+        <button class="btn filter-btn" onclick="setCategory('Specialty Coffee', this)">Specialty Coffee</button>
+        <button class="btn filter-btn" onclick="setCategory('Artisan Home', this)">Artisan Home</button>
+        <button class="btn filter-btn" onclick="setCategory('Leather & Craft', this)">Leather &amp; Craft</button>
+        <button class="btn filter-btn" onclick="setCategory('Smart Tech', this)">Smart Tech</button>
+      </div>
+
+      <div class="grid-4" id="productGrid"></div>
+    </div>
+  </section>
+
+  <section class="band" id="ai-team">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="tag">Autonomous Workforce</span>
+          <h2>Meet Your 6 Full-Time AI Employees</h2>
+        </div>
+        <p>
+          Each AI specialist owns a dedicated business function and logs actions directly into the Kamlar backend.
+        </p>
+      </div>
+
+      <div class="grid-3" id="aiTeamGrid"></div>
+
+      <div class="agent-console">
+        <div class="agent-top">
+          <strong>Direct AI Staff Command Terminal</strong>
+          <span class="tag" id="activeAgentLabel">Speaking with: Zuri</span>
+        </div>
+        <div class="console-bar">
+          <select id="agentSelect" onchange="syncSelectedAgent()"></select>
+          <input id="agentPromptInput" type="text" placeholder="Ask Zuri, Kofi, Amara, Tariq, Nia, or Baraka a question..." onkeydown="if(event.key==='Enter') sendAgentPrompt()" />
+          <button class="btn btn-primary" onclick="sendAgentPrompt()">Run Task</button>
+        </div>
+        <div class="console-output" id="agentConsoleOutput">
+          Karibu Kamlar! I am Zuri. Select any of the 6 AI employees above or type an operational task to test live backend responses.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="orders-panel">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="tag">Live SQLite Ledger</span>
+          <h2>Recent Orders &amp; Payment Intents</h2>
+        </div>
+        <button class="btn" onclick="loadOrders()">Refresh Ledger</button>
+      </div>
+      <div id="ordersList" class="card">No orders placed yet. Add items to your bag and test checkout.</div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        <strong>Kamlar</strong> — Warm Editorial Commerce &amp; Autonomous AI Operations.
+      </div>
+      <div>
+        Built by <strong>Meshlink SOLUTIONS</strong> · meshlinksolutions@gmail.com · +254741913043
+      </div>
+    </div>
+  </footer>
+
+  <button class="btn btn-primary zuri-fab" onclick="focusZuri()">Ask Zuri</button>
+
+  <div class="modal-backdrop" id="bagModal">
+    <div class="modal-box">
+      <div class="agent-top" style="margin-bottom: 12px;">
+        <h3>Your Kamlar Bag</h3>
+        <button class="btn" onclick="closeBagModal()">Close</button>
+      </div>
+      <div id="bagItemsContainer"></div>
+      <div style="margin-top: 14px; display: grid; gap: 10px;">
+        <input id="promoInput" type="text" placeholder="Promo code (e.g. KAMLAR10 or VIP15)" oninput="renderBag()" />
+        <input id="customerNameInput" type="text" placeholder="Full name (e.g. Wanjiku Mwangi)" />
+        <input id="customerContactInput" type="text" placeholder="M-Pesa phone (2547...) or email" />
+        <select id="paymentMethodInput">
+          <option value="M-Pesa STK Push">M-Pesa STK Push</option>
+          <option value="Card Settlement">Card Settlement</option>
+        </select>
+        <div id="bagSummaryText" style="font-size: 0.92rem; color: var(--text-secondary);"></div>
+        <button class="btn btn-primary" onclick="submitCheckout()">Complete Order</button>
+        <div id="checkoutResult" style="font-size: 0.88rem; color: var(--accent-secondary);"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const PRODUCTS = [
+      { sku: "KML-COF-01", name: "Nyeri AA Reserve Whole Bean", category: "Specialty Coffee", price_kes: 1850, price_usd: 14.50, badge: "Single Origin", desc: "High-altitude Nyeri roast with red currant, cacao nib, and warm cane sugar." },
+      { sku: "KML-HOM-02", name: "Kiln Terracotta Pour-Over Carafe", category: "Artisan Home", price_kes: 3400, price_usd: 26.50, badge: "Hand-Thrown", desc: "Stoneware pour-over server with satin clay glaze and warm heat retention." },
+      { sku: "KML-LTH-03", name: "Saddle-Stitched Nomad Weekender", category: "Leather & Craft", price_kes: 9800, price_usd: 76.00, badge: "Full-Grain", desc: "Russet full-grain leather weekender bag with solid brass hardware." },
+      { sku: "KML-TCH-04", name: "BrewPulse Precision Kettle", category: "Smart Tech", price_kes: 7600, price_usd: 59.00, badge: "PID Temp", desc: "Gooseneck kettle with accurate hold temperature and amber readout." },
+      { sku: "KML-COF-05", name: "Mount Elgon Honey Espresso", category: "Specialty Coffee", price_kes: 2100, price_usd: 16.25, badge: "Honey Process", desc: "Rich crema blend with toasted almond, dried fig, and spiced dark chocolate." },
+      { sku: "KML-HOM-06", name: "Woven Sisal & Brass Table Runner", category: "Artisan Home", price_kes: 2950, price_usd: 23.00, badge: "Loomed", desc: "Hand-loomed natural fiber runner accented with brushed brass threadwork." },
+      { sku: "KML-LTH-07", name: "Cognac Field Journal & Pen Sleeve", category: "Leather & Craft", price_kes: 2450, price_usd: 19.00, badge: "Refillable", desc: "Burnished hide notebook sleeve with stitched pen loop." },
+      { sku: "KML-TCH-08", name: "AromaScale Smart Barista Scale", category: "Smart Tech", price_kes: 5400, price_usd: 42.00, badge: "0.1g Sensor", desc: "Precision coffee scale with auto-tare, timer, and USB-C charging." }
+    ];
+
+    const AI_STAFF = [
+      { id: "zuri", name: "Zuri", role: "Head of Client Concierge", duty: "Guides shoppers, answers product & roast questions, recommends bundles 24/7.", status: "Online" },
+      { id: "kofi", name: "Kofi", role: "Inventory & Stock Controller", duty: "Monitors SKU stock levels, low-stock alerts, and warehouse batch counts.", status: "Monitoring" },
+      { id: "amara", name: "Amara", role: "Pricing & Growth Strategist", duty: "Models KAMLAR10 / VIP15 promos, bundle margins, and conversion tactics.", status: "Optimizing" },
+      { id: "tariq", name: "Tariq", role: "M-Pesa & Ledger Specialist", duty: "Tracks M-Pesa STK Push checkout intents, card orders, and ledger records.", status: "Reconciled" },
+      { id: "nia", name: "Nia", role: "Brand Story & Merchandiser", duty: "Writes warm tasting notes, gift stories, and collection descriptions.", status: "Curating" },
+      { id: "baraka", name: "Baraka", role: "Logistics & Dispatch Lead", duty: "Coordinates Nairobi riders, courier waves, and delivery windows.", status: "Dispatching" }
+    ];
+
+    let currency = "KES";
+    let category = "All";
+    let bag = [];
+
+    function formatMoney(kesVal, usdVal) {
+      if (currency === "USD") {
+        return `$${Number(usdVal).toFixed(2)}`;
+      }
+      return `KES ${Number(kesVal).toLocaleString()}`;
+    }
+
+    function toggleCurrency() {
+      currency = currency === "KES" ? "USD" : "KES";
+      renderProducts();
+      renderBag();
+    }
+
+    function toggleTheme() {
+      const html = document.documentElement;
+      const next = html.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      html.setAttribute("data-theme", next);
+      document.getElementById("themeBtn").textContent = next === "dark" ? "Light Mode" : "Dark Mode";
+    }
+
+    function setCategory(cat, btnEl) {
+      category = cat;
+      document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+      if (btnEl) btnEl.classList.add("active");
+      renderProducts();
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById("productGrid");
+      const list = category === "All" ? PRODUCTS : PRODUCTS.filter(p => p.category === category);
+      grid.innerHTML = list.map(p => `
+        <div class="card">
+          <div class="art-banner">
+            <span class="tag">${p.badge}</span>
+            <span style="font-size:0.78rem; color:var(--text-muted);">${p.category}</span>
+          </div>
+          <div>
+            <h3 style="font-size:1.05rem; margin-bottom:6px;">${p.name}</h3>
+            <p style="font-size:0.86rem; color:var(--text-secondary);">${p.desc}</p>
+          </div>
+          <div class="price-row">
+            <span class="price-val">${formatMoney(p.price_kes, p.price_usd)}</span>
+            <button class="btn btn-primary" onclick="addToBag('${p.sku}')">Add to Bag</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function renderAIStaff() {
+      document.getElementById("heroRoster").innerHTML = AI_STAFF.map(a => `
+        <div class="mini-agent" onclick="selectAgentAndFocus('${a.id}')">
+          <strong>${a.name}</strong>
+          <span>${a.role.split(" ")[0]} · ${a.status}</span>
+        </div>
+      `).join("");
+
+      document.getElementById("aiTeamGrid").innerHTML = AI_STAFF.map(a => `
+        <div class="card">
+          <div class="agent-top">
+            <div>
+              <h3 style="font-size:1.1rem;">${a.name}</h3>
+              <div style="font-size:0.82rem; color:var(--accent-secondary); font-weight:600;">${a.role}</div>
+            </div>
+            <span class="agent-badge">${a.status}</span>
+          </div>
+          <p style="font-size:0.88rem; color:var(--text-secondary);">${a.duty}</p>
+          <button class="btn" onclick="selectAgentAndFocus('${a.id}')">Message ${a.name}</button>
+        </div>
+      `).join("");
+
+      const select = document.getElementById("agentSelect");
+      select.innerHTML = AI_STAFF.map(a => `<option value="${a.id}">${a.name} — ${a.role}</option>`).join("");
+      syncSelectedAgent();
+    }
+
+    function syncSelectedAgent() {
+      const id = document.getElementById("agentSelect").value;
+      const agent = AI_STAFF.find(a => a.id === id) || AI_STAFF[0];
+      document.getElementById("activeAgentLabel").textContent = `Speaking with: ${agent.name}`;
+    }
+
+    function selectAgentAndFocus(id) {
+      document.getElementById("agentSelect").value = id;
+      syncSelectedAgent();
+      document.getElementById("ai-team").scrollIntoView({ behavior: "smooth" });
+      document.getElementById("agentPromptInput").focus();
+    }
+
+    function focusZuri() {
+      selectAgentAndFocus("zuri");
+    }
+
+    async function sendAgentPrompt() {
+      const agentId = document.getElementById("agentSelect").value;
+      const input = document.getElementById("agentPromptInput");
+      const prompt = input.value.trim();
+      if (!prompt) return;
+
+      const out = document.getElementById("agentConsoleOutput");
+      out.textContent = "Working...";
+
+      try {
+        const res = await fetch("/api/agents/chat", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ agent_id: agentId, prompt })
+        });
+        const data = await res.json();
+        out.innerHTML = `<strong>You:</strong> ${escapeHtml(prompt)}<br/><br/><strong>${escapeHtml(data.reply)}</strong>`;
+        input.value = "";
+      } catch (err) {
+        out.textContent = "Unable to reach /api/agents/chat. Make sure FastAPI is running.";
+      }
+    }
+
+    function addToBag(sku) {
+      const existing = bag.find(item => item.sku === sku);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        bag.push({ sku, qty: 1 });
+      }
+      updateBagBadge();
+      renderBag();
+    }
+
+    function updateBagBadge() {
+      const count = bag.reduce((acc, i) => acc + i.qty, 0);
+      document.getElementById("bagCount").textContent = count;
+    }
+
+    function openBagModal() {
+      renderBag();
+      document.getElementById("bagModal").classList.add("open");
+    }
+
+    function closeBagModal() {
+      document.getElementById("bagModal").classList.remove("open");
+    }
+
+    function renderBag() {
+      const container = document.getElementById("bagItemsContainer");
+      const summary = document.getElementById("bagSummaryText");
+      if (!bag.length) {
+        container.innerHTML = `<p style="color:var(--text-muted); font-size:0.9rem;">Your bag is empty.</p>`;
+        summary.textContent = "";
+        return;
+      }
+
+      let subtotal = 0;
+      container.innerHTML = bag.map(entry => {
+        const p = PRODUCTS.find(x => x.sku === entry.sku);
+        const unit = currency === "USD" ? p.price_usd : p.price_kes;
+        const line = unit * entry.qty;
+        subtotal += line;
+        return `
+          <div class="bag-item">
+            <div>
+              <strong>${p.name}</strong><br/>
+              <span style="font-size:0.8rem; color:var(--text-muted);">Qty: ${entry.qty}</span>
+            </div>
+            <div>${currency === "USD" ? `$${line.toFixed(2)}` : `KES ${line.toLocaleString()}`}</div>
+          </div>
+        `;
+      }).join("");
+
+      const code = document.getElementById("promoInput").value.trim().toUpperCase();
+      const rate = code === "VIP15" ? 0.15 : (code === "KAMLAR10" ? 0.10 : 0);
+      const discount = subtotal * rate;
+      const total = subtotal - discount;
+
+      if (currency === "USD") {
+        summary.textContent = `Subtotal: $${subtotal.toFixed(2)} | Discount: -$${discount.toFixed(2)} | Total: $${total.toFixed(2)}`;
+      } else {
+        summary.textContent = `Subtotal: KES ${subtotal.toLocaleString()} | Discount: -KES ${discount.toLocaleString()} | Total: KES ${total.toLocaleString()}`;
+      }
+    }
+
+    async function submitCheckout() {
+      const name = document.getElementById("customerNameInput").value.trim() || "Kamlar Guest";
+      const contact = document.getElementById("customerContactInput").value.trim() || "254741913043";
+      const method = document.getElementById("paymentMethodInput").value;
+      const promo = document.getElementById("promoInput").value.trim();
+      const resultEl = document.getElementById("checkoutResult");
+
+      resultEl.textContent = "Processing order with Tariq & Baraka...";
+      try {
+        const res = await fetch("/api/checkout", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            customer_name: name,
+            phone_or_email: contact,
+            payment_method: method,
+            currency,
+            items: bag,
+            promo_code: promo || null
+          })
+        });
+        const data = await res.json();
+        resultEl.textContent = `Order ${data.order_id} created (${data.status}). Total: ${data.currency} ${data.total}`;
+        bag = [];
+        updateBagBadge();
+        renderBag();
+        loadOrders();
+      } catch (err) {
+        resultEl.textContent = "Checkout error. Ensure the FastAPI server is active.";
+      }
+    }
+
+    async function loadOrders() {
+      const el = document.getElementById("ordersList");
+      try {
+        const res = await fetch("/api/orders");
+        const data = await res.json();
+        if (!data.orders || !data.orders.length) {
+          el.textContent = "No orders recorded yet.";
+          return;
+        }
+        el.innerHTML = data.orders.map(o => `
+          <div class="bag-item">
+            <div>
+              <strong>${o.id}</strong> · ${escapeHtml(o.customer_name)} (${escapeHtml(o.payment_method)})<br/>
+              <span style="font-size:0.8rem; color:var(--text-muted);">${escapeHtml(o.status)}</span>
+            </div>
+            <div style="font-weight:700; color:var(--accent-secondary);">${o.currency} ${o.total}</div>
+          </div>
+        `).join("");
+      } catch (err) {
+        el.textContent = "Unable to load orders.";
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    renderProducts();
+    renderAIStaff();
+    loadOrders();
+  </script>
+</body>
+</html>
